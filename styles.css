@@ -11,7 +11,7 @@ Table of Contents
 */
 
 :root {
-  color-scheme: dark light;
+  color-scheme: dark;
   --tr-red: #c12033;
   --tr-red-dark: #951829;
   --tr-gray: #5b6770;
@@ -91,7 +91,8 @@ h3 {
 }
 
 :focus-visible {
-  outline: 3px solid var(--tr-red);
+  /* Brand red is too close to the background, and vanishes on red buttons. */
+  outline: 3px solid #ffb3bb;
   outline-offset: 4px;
 }
 
@@ -119,6 +120,17 @@ h3 {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* First thing on the page, so nobody has to scroll to learn whose site it is. */
+.site-notice {
+  margin: 0;
+  padding: 0.5rem clamp(1rem, 4vw, 3rem);
+  background: var(--tr-off-white);
+  color: var(--tr-black);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-align: center;
 }
 
 .site-header {
@@ -192,7 +204,7 @@ h3 {
 .nav-links a:hover,
 .site-footer a:hover,
 .contact-card a:hover {
-  color: #ff5c6d;
+  color: #ff96a2;
 }
 
 .nav-toggle {
@@ -234,7 +246,7 @@ h3 {
 .label,
 .card-index,
 .snapshot-grid dt {
-  color: #ff6b7a;
+  color: #ff96a2;
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -279,6 +291,7 @@ h3 {
 }
 
 .button {
+  display: inline-block;
   min-height: 2.85rem;
   padding: 0.76rem 1rem;
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -343,6 +356,7 @@ h3 {
 
 .headshot-frame img {
   width: 100%;
+  height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
 }
@@ -422,7 +436,7 @@ h3 {
 
 .appointment-card dt,
 .label {
-  color: #ff6b7a;
+  color: #ff96a2;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -538,6 +552,7 @@ h3 {
 }
 
 .contact-card a {
+  overflow-wrap: anywhere;
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
@@ -595,7 +610,13 @@ h3 {
     flex-wrap: wrap;
   }
 
-  .nav-toggle {
+  /* With the links always open, a header that stays put would cover the page. */
+  html:not(.js) .site-header {
+    position: static;
+  }
+
+  /* Without JavaScript the links are simply shown, and there is no button. */
+  .js .nav-toggle {
     display: block;
   }
 

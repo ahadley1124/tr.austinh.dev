@@ -14,13 +14,14 @@ This is Austin Hadley's personal website describing his volunteer experience. It
 - Static assets only
 - No framework, build process, backend, database, analytics, cookies, CMS, contact form, or third-party JavaScript
 
-The site works by opening `index.html` locally.
+Everything on the page works without JavaScript; `script.js` only collapses the menu on small screens. Preview it through a local server, because the pages use root-relative paths.
 
 ## File Structure
 
 ```text
 tr.austinh.dev/
 ├── index.html
+├── 404.html
 ├── styles.css
 ├── script.js
 ├── README.md
@@ -30,14 +31,13 @@ tr.austinh.dev/
 ├── favicon.svg
 └── assets/
     ├── README.md
-    └── austin-headshot.jpg
+    ├── austin-hadley.vcf
+    ├── austin-headshot.jpg
+    ├── austin-headshot-480.jpg
+    └── austin-headshot-960.jpg
 ```
 
 ## Local Preview
-
-Open `index.html` directly in a browser.
-
-For a local server:
 
 ```powershell
 python -m http.server 8080
@@ -72,6 +72,12 @@ npx wrangler pages deploy . --project-name tr-austinh-dev --branch main
 
 Git integration is preferred so production deploys are tied to the `main` branch.
 
+### Pages Or Workers, Not Both
+
+Branch `cloudflare/workers-autoconfig` (PR #1) was written by Cloudflare's bot. It sets this site up as a **Worker** named `traustinhdev`, a different product from the Pages project described here. Pages doesn't need it, so leave it unmerged. As written, it also points at the whole repository folder as the files to publish.
+
+That PR usually means the repository was connected in Cloudflare as a Worker. Before adding the custom domain, check for a `traustinhdev` Worker and disconnect it: a domain can point at only one of the two.
+
 ## Custom Domain Configuration
 
 Add this custom domain in Cloudflare Pages:
@@ -102,25 +108,19 @@ Add the item to the relevant list in the Qualifications section. Do not call a q
 
 ### Replace The Headshot
 
-Replace `assets/austin-headshot.jpg` with a personal photo Austin has permission to use. Keep a square or portrait crop and update the `width`, `height`, and `alt` text in `index.html` if the dimensions or image meaning change.
+Replace `assets/austin-headshot.jpg` (1280 pixels square, used for link previews) with a personal photo Austin has permission to use, and make the two smaller copies the page shows: `austin-headshot-480.jpg` and `austin-headshot-960.jpg`. Update the `alt` text if the meaning changes.
 
 ### Add An Approved Field Photo
 
 Place approved images in `assets/`, document them in `assets/README.md`, and add descriptive alt text. Avoid stock disaster imagery, scraped Team Rubicon imagery, photos of disaster survivors without permission, photos of other volunteers without permission, and photos containing private operational information.
 
-### Configure The Team Rubicon-Related Email Address
+### Change The Email Address Or Phone Number
 
-The Team Rubicon-related contact email is configured in `script.js`:
+Each appears in two places: the Contact section of `index.html`, and the contact card `assets/austin-hadley.vcf`. Change both.
 
-```text
-Austin.hadley@teamrubiconusa.org
-```
+### Update The Contact Card
 
-If this address changes, update the `TEAM_RUBICON_EMAIL` value in `script.js`.
-
-### Update The vCard Download
-
-The `Add Contact Information` button in the hero downloads a browser-generated vCard from `script.js`. Update `TEAM_RUBICON_EMAIL`, `CONTACT_PHONE_DISPLAY`, `CONTACT_PHONE_E164`, the `TITLE`, and the `NOTE` in the vCard block when public contact or role wording changes.
+`Add Contact Information` downloads `assets/austin-hadley.vcf`, a plain text file. Keep its Windows line endings, keep lines under 75 characters (a continued line starts with a space), and write `\,` and `\;` for commas and semicolons in the title and note.
 
 ### Update External Official Links
 
@@ -162,7 +162,7 @@ The public personal phone number from the source site is retained:
 - Display: `419-207-0762`
 - Link: `tel:+14192070762`
 
-The H2 Technologies business email is intentionally not used. The Team Rubicon-related email, phone constants, and vCard content are located near the top of `script.js`.
+The H2 Technologies business email is intentionally not used. The email address and phone number are in `index.html` and `assets/austin-hadley.vcf`.
 
 ## Trademark And Branding Safeguards
 
@@ -172,7 +172,7 @@ Fundraising forms, merchandise, sponsorship packages, cause-marketing claims, an
 
 ## Accessibility Notes
 
-The site includes semantic landmarks, one `h1`, skip-to-content link, visible focus states, keyboard-accessible mobile navigation, `aria-expanded`, `aria-controls`, responsive layouts, reduced-motion support, meaningful link text, and readable contrast. Run a browser accessibility audit before launch and after major edits.
+The site includes semantic landmarks, one `h1`, skip-to-content link, visible focus states, keyboard-accessible mobile navigation, `aria-expanded`, `aria-controls`, responsive layouts, reduced-motion support, meaningful link text, and readable contrast. The page is dark in both light and dark mode. Run a browser accessibility audit after major edits.
 
 ## Privacy And Security Notes
 
@@ -189,13 +189,14 @@ Cloudflare Pages headers are defined in `_headers`, including a restrictive Cont
 - [ ] Add verified service-history entries when available
 - [ ] Confirm permission for every photo
 - [ ] Confirm no official logo is used without authorization
-- [ ] Test all official Team Rubicon links
-- [ ] Test mobile navigation
-- [ ] Test keyboard navigation
-- [ ] Run an accessibility audit
-- [ ] Verify CSP and Cloudflare headers
+- [x] Test all official Team Rubicon links (23 December 2026)
+- [x] Test mobile navigation (23 December 2026)
+- [x] Test keyboard navigation (23 December 2026)
+- [x] Run an accessibility audit (23 December 2026)
+- [x] Verify CSP and headers locally with `wrangler pages dev` (23 December 2026)
+- [ ] Verify CSP and headers on the live site
 - [ ] Add `tr.austinh.dev` in Cloudflare Pages
-- [ ] Confirm the personal-site disclaimer remains visible
+- [x] Confirm the personal-site disclaimer remains visible (first line of the page, the introduction, and the footer)
 
 ## TODO
 

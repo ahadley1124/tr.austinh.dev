@@ -2,7 +2,7 @@
 
 ## Reused From austinh.us
 
-- `austin-headshot.jpg`: Austin Hadley's personal headshot from the source `austinh.us` repository. It is reused as a personal profile image and is not Team Rubicon photography.
+- `austin-headshot.jpg`: Austin Hadley's personal headshot from the source `austinh.us` repository. It is reused as a personal profile image and is not Team Rubicon photography. `austin-headshot-480.jpg` and `austin-headshot-960.jpg` are smaller copies of it.
 
 ## Original To This Site
 

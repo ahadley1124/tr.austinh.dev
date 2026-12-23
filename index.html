@@ -13,21 +13,29 @@
     <meta property="og:title" content="Austin Hadley | Field Readiness">
     <meta property="og:description" content="Volunteer readiness, disaster operations, emergency communications, and emergency-management partnerships in Northern Ohio.">
     <meta property="og:url" content="https://tr.austinh.dev/">
+    <meta property="og:site_name" content="Austin Hadley, personal volunteer profile">
+    <meta property="og:locale" content="en_US">
     <meta property="og:image" content="https://tr.austinh.dev/assets/austin-headshot.jpg">
-    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="1280">
+    <meta property="og:image:alt" content="Austin Hadley">
+    <!-- The image is square, so the small card shows it whole. -->
+    <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Austin Hadley | Field Readiness">
     <meta name="twitter:description" content="Volunteer readiness, disaster operations, emergency communications, and emergency-management partnerships in Northern Ohio.">
     <meta name="twitter:image" content="https://tr.austinh.dev/assets/austin-headshot.jpg">
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/styles.css?v=20260713">
-    <script src="/script.js" defer></script>
+    <link rel="stylesheet" href="/styles.css?v=20261223">
+    <script src="/script.js?v=20261223" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header" aria-label="Primary">
-      <a class="brand" href="#top" aria-label="Austin Hadley Field Readiness home">
+    <aside class="site-notice" aria-label="Whose website this is">Austin Hadley's personal website. Not an official Team Rubicon website.</aside>
+
+    <header class="site-header">
+      <a class="brand" href="#top">
         <span class="brand-mark" aria-hidden="true">AH</span>
         <span class="brand-copy">
           <span>Austin Hadley</span>
@@ -64,9 +72,9 @@
             His work focuses on helping strengthen volunteer preparedness, operational capability, training
             awareness, and relationships that support effective disaster response.
           </p>
-          <div class="cta-row" aria-label="Primary actions">
+          <div class="cta-row" role="group" aria-label="Primary actions">
             <a class="button button-primary" href="#experience">Explore Experience</a>
-            <a class="button" href="#" data-vcard-download>Add Contact Information</a>
+            <a class="button" href="/assets/austin-hadley.vcf" download="Austin_Hadley_TR_Field_Readiness.vcf">Add Contact Information</a>
             <a class="button" href="https://teamrubiconusa.org/how-to-get-involved/volunteer-with-us/" target="_blank" rel="noopener noreferrer">Join Team Rubicon</a>
             <a class="button button-quiet" href="#contact">Discuss a Partnership</a>
           </div>
@@ -78,7 +86,11 @@
 
         <aside class="profile-panel" aria-label="Profile snapshot">
           <div class="headshot-frame">
-            <img src="/assets/austin-headshot.jpg" width="1280" height="1280" alt="Austin Hadley">
+            <img
+              src="/assets/austin-headshot-480.jpg"
+              srcset="/assets/austin-headshot-480.jpg 480w, /assets/austin-headshot-960.jpg 960w"
+              sizes="(max-width: 980px) calc(100vw - 3.25rem), 26rem"
+              width="960" height="960" fetchpriority="high" alt="Austin Hadley">
           </div>
           <dl class="snapshot-grid">
             <div>
@@ -143,7 +155,7 @@
             the formal scope and regional priorities are documented.
           </p>
         </div>
-        <div class="appointment-card" aria-label="Appointment facts">
+        <div class="appointment-card" role="group" aria-label="Appointment facts">
           <dl>
             <div><dt>Title</dt><dd>Field Readiness</dd></div>
             <div><dt>Organization context</dt><dd>Team Rubicon volunteer</dd></div>
@@ -361,7 +373,7 @@
         <address class="contact-card">
           <div>
             <span class="label">Team Rubicon-related email</span>
-            <p id="configured-email" data-email-status>Team Rubicon-related email address will be published here after configuration.</p>
+            <a href="mailto:Austin.hadley@teamrubiconusa.org">Austin.hadley@teamrubiconusa.org</a>
           </div>
           <div>
             <span class="label">Personal phone</span>
